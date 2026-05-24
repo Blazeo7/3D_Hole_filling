@@ -1,0 +1,34 @@
+paths:
+  in_path: "../models"
+  out_path_images: "../trainset"
+  out_path_masks: "../trainset"
+
+image_settings:
+  images_suffix: "png"
+  image_size: 512
+  segment_count:
+    - 3
+    # - 5
+    # - 10
+  random_seed: 42
+  augmentations:
+    curvature_map:
+      rotations: 
+        - 0
+        - 90
+        - 180
+        - 270
+      flips: 
+        - vertical
+        - horizontal
+    masks:
+      rotations: 
+        - 0
+        - 90
+        - 180
+        - 270
+      flips: 
+        - vertical
+        - horizontal
+
+verbose: true

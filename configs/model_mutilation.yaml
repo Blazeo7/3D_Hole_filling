@@ -1,0 +1,11 @@
+model_config:
+  # model_path: "../models/Threshold_Textured_Damask_Bath_Towel_Pink.obj"
+  model_path: "../models/angel_fixed.obj"
+  out_dir: "../mutilated_models/"
+  out_format: same #' obj', 'stl' or  'same' - to keep the original format 
+
+hole:
+  hole_size: 0.002 # The proportion of vertices removed from the entire mesh (0.1 = 10% of vertices)
+  hole_count: 1
+  random_seed: 22
+  generation_strategy: random # 'random'(might lead to merged holes), 'fss'(farthest sampling strategy)

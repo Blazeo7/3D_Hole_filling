@@ -1,0 +1,22 @@
+model_config:
+  path: "../mutilated_models/angel_fixed.obj"
+  out_dir: "../repaired_models/"
+  format: "same" # 'obj', 'stl' or  'same' - to keep the original format 
+
+segment:
+  hole_area_ratio: 0.1 # Approximate ratio of the hole area to the total segment area 
+  filled_hole_density_factor: !!float "3" # sqrt(2) means similar density as the surrounding area.
+inpainting:
+  image_size: 512 # image resulution 512x512
+  image_format: "png"
+  save_image_dir: "../inpainting/"
+  model_path: "../finetuned.pt"
+
+reconstruction:
+  shift_factor: 5.1e-6 # Influence amount by which a given point is moved along its normal vector according to curvature difference
+  early_stop: 20
+  max_iterations: 1000
+  smoothing_iterations: 2
+  verbose: true
+
+verbose: true
